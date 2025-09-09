@@ -7,26 +7,31 @@
 
 import SwiftUI
 
-struct Student: Hashable {
-    var id = UUID()
-    var name: String
-    var age: Int
-}
-
 struct ContentView: View {
+    @State private var path = NavigationPath()
     var body: some View {
-        NavigationStack {
-                List(0..<100) { i in
-                    NavigationLink("Select\(i)", value: i)
+        NavigationStack(path: $path) {
+            List {
+                ForEach(0..<5) { i in
+                    NavigationLink("Select number: \(i)", value: i)
                 }
-                .navigationDestination(for: Int.self) { selection in
-                        Text("You selected \(selection)")
+                
+                ForEach(0..<5) { i in
+                    NavigationLink("Select string: \(i)", value: String(i))
                 }
-                .navigationDestination(for: Student.self) { student in
-                    Text("You selected \(student.name)")
+            }
+            .toolbar {
+                Button("Push 556") {
+                    path.append(556)
                 }
-              
+                
+                Button("Push Hello") {
+                    path.append("Hello")
+                } 
+            }
+            .navigationDestination(for: Int.self) {selection in Text("You selected the number  \(selection)")}
             
+            .navigationDestination(for: String.self) {selection in Text("You selected the string \(selection)")}
         }
     }
 }
